@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Local previews, including a snapshot of a personal folder
+/Grid.html
+/Preview.html
