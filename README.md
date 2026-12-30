@@ -1,10 +1,42 @@
-# Folio
+<h1 align="center">Folio</h1>
 
-Folio is a keyboard-driven macOS file browser. Browse a detailed list or compact columns, filter by name, and press Space to preview a file with Quick Look.
+<p align="center">A keyboard-driven file browser for the macOS terminal.</p>
 
-![Folio opens a photography folder, switches from list to grid, changes themes and filters for Coast.jpg](docs/folio.gif)
+<p align="center">
+  <a href="https://lab.widaryanto.com/folio/"><img src="docs/folio.gif" width="55%" alt="Folio opens a photography folder, switches to a grid, changes themes and filters for Coast.jpg"></a>
+</p>
 
-[Try Folio in your browser](https://lab.widaryanto.com/folio/) · [Explore all 23 themes](#themes)
+<p align="center">
+  <a href="https://lab.widaryanto.com/folio/"><strong>Try the live demo</strong></a>
+  · <a href="#themes">Browse 23 themes</a>
+  · <a href="#run-in-a-terminal">Install Folio</a>
+  · <a href="#keyboard-shortcuts">Shortcuts</a>
+</p>
+
+## Themes
+
+Select a theme name to preview it in Figma. In Folio, press **Tab** to cycle forward or **Shift + Tab** to go back.
+
+| Light | Dark | Premium layouts |
+| --- | --- | --- |
+| [Lilac](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-10) | [Ink](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-321) | [Atelier](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-6) · Numbered index |
+| [Coast](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-44) | [Lagoon](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-355) | [Signal](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-43) · Permissions first |
+| [Cobalt](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-78) | [Midnight](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-389) | [Nocturne](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-80) · File type and size |
+| [Petal](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-113) | [Ember](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-424) | [Blueprint](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-117) · Three-digit index |
+| [Citrus](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-147) | [Moss](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-458) | [Sakura](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-154) · Compact size column |
+| [Fern](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-181) | [Mulberry](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-492) |  |
+| [Clay](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-216) | [Amber](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-527) |  |
+| [Graphite](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-250) | [Glacier](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-561) |  |
+| [Orchid](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-284) | [Carbon](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-595) |  |
+
+All 23 themes are included. Launch any theme by name after installing the shortcut.
+
+```sh
+f --theme midnight
+f --theme atelier ~/Documents
+```
+
+Set `FOLIO_THEME=midnight` in your shell to make Midnight your default.
 
 ## Run in a terminal
 
@@ -16,6 +48,10 @@ python3 folio.py -g ~/Downloads
 ```
 
 To install the shortcut, double-click **Install Folio.command** on macOS. The installer copies the script to `~/.local/bin/f` and opens Documents. It backs up and replaces the original and 23-theme Folio releases and leaves unrelated commands untouched. If that directory is on your PATH, run `f` from Zsh or Fish. Otherwise use `~/.local/bin/f`.
+
+Exiting returns you to the original working directory.
+
+## Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
@@ -29,36 +65,6 @@ To install the shortcut, double-click **Install Folio.command** on macOS. The in
 | Ctrl H | Toggle hidden files |
 | Ctrl R | Refresh |
 | Esc | Clear the filter or exit |
-
-## Themes
-
-Use `f --theme midnight` to start with a specific palette or set `FOLIO_THEME=midnight` in your shell. The web demo offers the same 23 themes in the theme menu.
-
-| Light | Dark |
-| --- | --- |
-| Lilac | Ink |
-| Coast | Lagoon |
-| Cobalt | Midnight |
-| Petal | Ember |
-| Citrus | Moss |
-| Fern | Mulberry |
-| Clay | Amber |
-| Graphite | Glacier |
-| Orchid | Carbon |
-
-The five [premium designs](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-2) are included. They change the list layout as well as the colors.
-
-| Launch | List style |
-| --- | --- |
-| `f --theme atelier` | Numbered rows, dates first, warm paper and cobalt |
-| `f --theme signal` | Permissions first, lime selection on charcoal |
-| `f --theme nocturne` | File types and sizes, champagne on plum |
-| `f --theme blueprint` | Three-digit index, cyan on drafting blue |
-| `f --theme sakura` | Compact size column, cherry blossoms on blush |
-
-[View the editable theme collection in Figma](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-2)
-
-Exiting returns you to the shell in the original working directory.
 
 ## Try it in a browser
 
