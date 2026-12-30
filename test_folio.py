@@ -37,8 +37,23 @@ class Tests(unittest.TestCase):
         self.assertEqual(b.query,'')
         self.assertFalse(b.handle('esc'))
 
+    def test_themes(self):
+        html = Path(__file__).with_name('Folio.html').read_text()
+        self.assertEqual(len({t[0] for t in folio.THEMES}),23)
+        self.b.style = 0
+        for i, (name, *palette) in enumerate(folio.THEMES):
+            self.assertEqual(i,self.b.style)
+            self.assertIn(f'<option>{name}</option>',html)
+            css = html.split('body.'+name.lower()+'{',1)[1].split('}',1)[0]
+            for key, value in zip('paper ink muted accent highlight selected line'.split(),palette):
+                self.assertIn(f'--{key}:#{value};',css)
+            self.b.handle('\t')
+        self.assertEqual(self.b.style,0)
+        self.b.handle('backtab')
+        self.assertEqual(self.b.style,22)
+
     def test_layout(self):
-        for _ in range(3):
+        for _ in folio.THEMES:
             for w in range(27,115):
                 output = self.b.render(w,16)
                 self.assertNotIn('weird\033',output)

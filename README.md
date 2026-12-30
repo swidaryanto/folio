@@ -11,7 +11,7 @@ python3 folio.py ~/Documents
 python3 folio.py -g ~/Downloads
 ```
 
-To install the shortcut, double-click **Install Folio.command** on macOS. The installer copies the script to `~/.local/bin/f` and opens Documents. It leaves an existing, different command untouched. If that directory is on your PATH, run `f` from Zsh or Fish. Otherwise use `~/.local/bin/f`.
+To install the shortcut, double-click **Install Folio.command** on macOS. The installer copies the script to `~/.local/bin/f` and opens Documents. It backs up and replaces the original Folio release and leaves unrelated commands untouched. If that directory is on your PATH, run `f` from Zsh or Fish. Otherwise use `~/.local/bin/f`.
 
 | Key | Action |
 | --- | --- |
@@ -21,12 +21,40 @@ To install the shortcut, double-click **Install Folio.command** on macOS. The in
 | Backspace | Remove a filter character or go to the parent folder |
 | ← → | Navigate folders in list view or columns in grid view |
 | Ctrl G | Switch between the list and grid |
-| Tab | Cycle through Lilac, Coast and Ink |
+| Tab | Next theme. Shift + Tab goes back |
 | Ctrl H | Toggle hidden files |
 | Ctrl R | Refresh |
 | Esc | Clear the filter or exit |
 
-Choose a starting theme with `FOLIO_THEME=ink f`. The other values are `coast` and `lilac`. Exiting returns you to the shell in the original working directory.
+## Themes
+
+Use `f --theme midnight` to start with a specific palette or set `FOLIO_THEME=midnight` in your shell. The web demo offers the same 23 themes in the theme menu.
+
+| Light | Dark |
+| --- | --- |
+| Lilac | Ink |
+| Coast | Lagoon |
+| Cobalt | Midnight |
+| Petal | Ember |
+| Citrus | Moss |
+| Fern | Mulberry |
+| Clay | Amber |
+| Graphite | Glacier |
+| Orchid | Carbon |
+
+The five [premium designs](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-2) are included. They change the list layout as well as the colors.
+
+| Launch | List style |
+| --- | --- |
+| `f --theme atelier` | Numbered rows, dates first, warm paper and cobalt |
+| `f --theme signal` | Permissions first, lime selection on charcoal |
+| `f --theme nocturne` | File types and sizes, champagne on plum |
+| `f --theme blueprint` | Three-digit index, cyan on drafting blue |
+| `f --theme sakura` | Compact size column, cherry blossoms on blush |
+
+[View the editable theme collection in Figma](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-2)
+
+Exiting returns you to the shell in the original working directory.
 
 ## Try it in a browser
 

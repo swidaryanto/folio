@@ -19,7 +19,36 @@ THEMES = [
     ("Lilac", "FDFBFF", "302B39", "70677B", "72509B", "EBE1FA", "422662", "E6DFED"),
     ("Coast", "F8FCFB", "203636", "536F70", "066E69", "D4F1EA", "064C49", "D7E8E6"),
     ("Ink", "181923", "E3E5F4", "A3A7C1", "C1B4FF", "393653", "F4F1FF", "34364A"),
+    ("Cobalt", "F6F9FF", "192F50", "536681", "2458B0", "DAE8FF", "143578", "D3DFF1"),
+    ("Petal", "FFF8FA", "402531", "815668", "A13262", "FADCE8", "6E153E", "EFD9E2"),
+    ("Citrus", "FFFBEF", "3A321C", "746138", "905000", "FFE2A2", "553100", "EEE1BB"),
+    ("Fern", "F6FAF2", "253525", "556A50", "366727", "DDEEC9", "254616", "DCE6D1"),
+    ("Clay", "FFF7F2", "412C25", "805D4E", "A33F20", "FFDBCB", "742407", "EEDCD3"),
+    ("Graphite", "FAFAFA", "242527", "65666B", "36404B", "E0E3E7", "181D24", "DFE1E3"),
+    ("Orchid", "FCF6FF", "36213F", "735881", "8330AA", "EFD6FF", "51196B", "EBDCF3"),
+    ("Lagoon", "092629", "D3F4F2", "8ABBB6", "4CE5CF", "104C4B", "B7FFF6", "24474A"),
+    ("Midnight", "101A32", "DEEBFF", "98ADD2", "77B7FF", "203E72", "DDEFFF", "2A3855"),
+    ("Ember", "251917", "FFE8DA", "C7A697", "FF915C", "5A2C22", "FFD4B9", "49332C"),
+    ("Moss", "16221A", "E2F2DE", "9DB49B", "A7DE7D", "304C2B", "E0FFC6", "334637"),
+    ("Mulberry", "271527", "FAE2F1", "C9A2C1", "FF91D0", "602650", "FFDFF2", "482C46"),
+    ("Amber", "201C13", "FCF0CF", "BDB095", "FFCC5F", "554019", "FFE8A3", "433B27"),
+    ("Glacier", "10242F", "E1F5FF", "96B7C6", "72DBFD", "194759", "C2F5FF", "294652"),
+    ("Carbon", "101112", "EDEEF1", "A4A6AC", "F5F6F7", "373A42", "FFFFFF", "313238"),
+    ("Atelier", "FAF6EB", "29271F", "71644E", "203FA6", "213FA0", "FFFDF5", "CFC4A9"),
+    ("Signal", "101410", "E0EADD", "99AD96", "CBFF36", "C6F937", "101608", "43533A"),
+    ("Nocturne", "21131F", "F9EBDB", "CAACBE", "F4CF85", "65304D", "FFE4AE", "88566B"),
+    ("Blueprint", "092C61", "ECF7FF", "A5C8ED", "7AF4FA", "B4EAFF", "082A51", "4879AB"),
+    ("Sakura", "FFF4F1", "462636", "825165", "A32354", "FFD1DB", "721638", "EAB2BB"),
 ]
+
+# Path prefix, separator, divider, and ordered metadata columns.
+EDITIONS = {
+    'Atelier': ('I.  ', ' / ', '─', [(15,'Modified'), (8,'Size')]),
+    'Signal': ('[ DIR ]  ', '/', '━', [(11,'Mode'), (8,'Size')]),
+    'Nocturne': ('◇  ', ' · ', '═', [(12,'Kind'), (8,'Size')]),
+    'Blueprint': ('[ 03 ]  ', ' / ', '┄', [(8,'Size'), (15,'Modified')]),
+    'Sakura': ('✿  ', ' › ', '·', [(8,'Size')]),
+}
 RESET = '\033[0m'
 
 
@@ -106,8 +135,8 @@ class Browser:
         elif key == '\x07':
             self.grid = not self.grid
             self.filter(name)
-        elif key == '\t':
-            self.style = (self.style + 1) % len(THEMES)
+        elif key in ('\t','backtab'):
+            self.style = (self.style + (1 if key == '\t' else -1)) % len(THEMES)
         elif key == '\x08':
             self.hidden = not self.hidden
             self.filter(name)
@@ -165,7 +194,9 @@ class Browser:
             hidden = sum(name.startswith('.') for _,name in self.entries)
             if hidden:
                 count += '  ·  %d hidden' % hidden
-        crumb = path.replace('/', ' › ') if path.startswith('~') else path
+        prefix, separator, divider, fields = EDITIONS.get(theme, (
+            '', ' › ', '─', [(8, 'Size'), (15, 'Modified'), (11, 'Mode')]))
+        crumb = prefix + (path.replace('/', separator) if path.startswith('~') else path)
         line(label('  '+fit(crumb, w-len(count)-5, True), accent, True) + label('  '+count, muted))
         line(label('  '+fit('⌕  '+self.query if self.query else 'Type to filter', w-4, True),
                    ink if self.query else muted))
@@ -179,7 +210,7 @@ class Browser:
             cell = available//columns
             pos = self.index % self.stride
             self.top = max(0, pos-self.page+1, min(self.top,pos,self.stride-self.page))
-            blue = '91B5FF' if self.style == 2 else '336ADA'
+            blue = accent if self.style >= 3 else ('91B5FF' if theme == 'Ink' else '336ADA')
             for row in range(self.top,self.top+self.page):
                 content = '  '
                 if not names and row == 0:
@@ -193,11 +224,7 @@ class Browser:
                         content += color(paper,True)+' '
                 line(content)
         else:
-            fields = [(8, 'Size'), (15, 'Modified'), (11, 'Mode')]
-            if self.style == 1:
-                fields = [(12,'Kind'), (8,'Size')]
-            elif self.style == 2:
-                fields = [(15,'Modified'), (8,'Size')]
+            fields = fields.copy()
             while fields and w-sum(n+2 for n,_ in fields)<28:
                 fields.pop()
             names = w-6-sum(n+2 for n,_ in fields)
@@ -218,15 +245,20 @@ class Browser:
                 except (OSError,OverflowError,ValueError):
                     pass
                 icon = '↗' if data.get('Kind')=='Link' else ('▫' if file else '▰')
-                if self.style==1:
-                    icon = '◇' if file else '◆'
-                row = label((' › ' if active else '   ')+icon+' ', selected if active else accent)
+                marker = {
+                    'Atelier': f'{i+1:02d}   ',
+                    'Signal': '[·]  ' if file else '[+]  ',
+                    'Nocturne': '·    ' if file else '◇    ',
+                    'Blueprint': f'{i+1:03d}  ',
+                    'Sakura': '·    ' if file else '✿    ',
+                }.get(theme, (' › ' if active else '   ')+icon+' ')
+                row = label(fit(marker,5), selected if active else accent)
                 row += label(fit(name+('' if file else '/'), names), selected if active else ink if file else accent, active or not file)
                 for n,title in fields:
                     value = safe(data.get(title,'–'))
                     row += label('  '+fit(value.rjust(n),n), selected if active else muted)
                 line(row,highlight if active else paper)
-        line(label('─'*w, rule))
+        line(label(divider*w, rule))
         tips = '↑↓ Move   ← Parent   Enter Open   Space Look   Esc '+('Clear' if self.query else 'Exit')
         if self.grid:
             tips = 'Arrows Move   ⌫ Parent   Enter Open   Space Look   Esc '+('Clear' if self.query else 'Exit')
@@ -256,7 +288,7 @@ def launch(path, preview, browser):
         tty.setraw(0)
 
 
-KEYS = {'A':'up','B':'down','C':'right','D':'left','H':'home','F':'end','5~':'pgup','6~':'pgdn'}
+KEYS = {'Z':'backtab','A':'up','B':'down','C':'right','D':'left','H':'home','F':'end','5~':'pgup','6~':'pgdn'}
 def keys():
     decoder = codecs.getincrementaldecoder('utf-8')('replace')
     buf = ''
@@ -297,7 +329,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', nargs='?', default='.')
     parser.add_argument('-g','--grid',action='store_true',help='Start in compact columns (Ctrl-G to toggle)')
+    parser.add_argument('--theme', type=str.lower, choices=[t[0].lower() for t in THEMES],
+                        help='Start with a specific theme')
     args = parser.parse_args()
+    if args.theme:
+        os.environ['FOLIO_THEME'] = args.theme
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         parser.error('Run Folio in an interactive terminal.')
     try:
