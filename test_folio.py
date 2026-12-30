@@ -94,6 +94,93 @@ class Tests(unittest.TestCase):
         b.handle('\x07')
         self.assertEqual(b.rows[b.index][1],'星星.md')
 
+    def test_split_panes(self):
+        for i in range(48):
+            (self.root / f'{i:02d}-long-資料-name-with-many-characters.txt').touch()
+        sizes = [(80,24),(124,60),(40,12),(26,7),(16,4),(24,60),
+                 (120,4),(27,8),(52,11),(60,9),(64,16),(180,48)]
+        for grid in [False,True]:
+            b = folio.Browser(self.root, grid)
+            b.handle('end')
+            selected = b.rows[b.index]
+            for b.style in range(len(folio.THEMES)):
+                for cols,lines in sizes:
+                    with self.subTest(theme=b.style,grid=grid,cols=cols,lines=lines):
+                        frame = b.render(cols,lines)
+                        clean = re.sub(r'\033\[[0-9;]*[mK]','',frame)
+                        rows = re.split(r'\033\[\d+;1H',clean)[1:]
+                        self.assertEqual(len(rows),lines)
+                        self.assertLess(max(sum(map(folio.width,r)) for r in rows),cols)
+                        self.assertIn(folio.color(folio.THEMES[b.style][5],True),frame)
+                        self.assertEqual(selected,b.rows[b.index])
+            self.assertIn('Enlarge',b.render(12,3))
+            self.assertEqual(selected,b.rows[b.index])
+            b.handle('!')
+            self.assertIn('No matches',b.render(16,4))
+
+    def test_resize_during_preview(self):
+        import fcntl, struct, sys
+        master,slave = pty.openpty()
+        self.addCleanup(os.close,master)
+        self.addCleanup(os.close,slave)
+
+        def resize(cols,lines):
+            fcntl.ioctl(slave,termios.TIOCSWINSZ,struct.pack('HHHH',lines,cols,0,0))
+
+        # Keep the Quick Look substitute open through the first resize.
+        resize(80,24)
+        code = """
+import subprocess,runpy,sys,time
+from pathlib import Path
+real = subprocess.Popen
+def preview(cmd, **kw):
+    assert cmd[:2]==['/usr/bin/qlmanage','-p']
+    assert kw['stdin']==subprocess.DEVNULL
+    Path(sys.argv[-1],'.launched').touch()
+    return real(['/bin/sleep','1'],**kw)
+subprocess.Popen=preview
+sys.argv=sys.argv[1:]
+runpy.run_path(sys.argv[0],run_name='__main__')
+"""
+        proc = subprocess.Popen([sys.executable,'-B','-c',code,str(Path(folio.__file__)),
+                                 '--theme','coast',str(self.root)],env=dict(os.environ,COLUMNS='40',LINES='9'),
+                                stdin=slave,stdout=slave,stderr=slave)
+        def expect(word,timeout=3):
+            buf = b''
+            end = time.monotonic()+timeout
+            while time.monotonic()<end and select.select([master],[],[],max(0,end-time.monotonic()))[0]:
+                buf += os.read(master,65536)
+                if word in buf:
+                    self.assertNotIn(b'^[[',buf)
+                    return buf
+            self.fail((word,buf[-250:]))
+        try:
+            expect(b'\033[24;1H')
+            os.write(master,b' ')
+            expect(b'\033[24;1H',0.7)
+            self.assertTrue((self.root/'.launched').exists())
+            self.assertFalse(termios.tcgetattr(slave)[3] & termios.ECHO)
+            resize(124,60)
+            expect(b'\033[60;1H',0.7)
+            os.write(master,b'\033[')
+            time.sleep(0.02)
+            os.write(master,b'B')
+            expect(b'2/5')
+            os.write(master,b'\033[1;2B')
+            expect(b'3/5')
+            resize(23,5)
+            expect(b'Coast 3/5')
+            for cols,lines in [(27,9),(180,45),(16,4),(60,12)]:
+                resize(cols,lines)
+            expect(b'\033[12;1H')
+            os.write(master,b'\x03')
+            expect(b'\033[?1049l')
+            self.assertEqual(proc.wait(timeout=3),0)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
     def test_terminal(self):
         master,slave = pty.openpty()
         import fcntl, struct

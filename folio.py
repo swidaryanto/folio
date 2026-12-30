@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import select
-import shutil
 import stat
 import subprocess
 import sys
@@ -88,8 +87,9 @@ def size(value):
 
 class Browser:
     def __init__(self, folder, grid=False):
+        self.children = []
         self.grid = grid
-        self.stride = 1
+        self.page = self.stride = 1
         self.style = next((i for i,t in enumerate(THEMES) if t[0].lower() == os.getenv('FOLIO_THEME','').lower()), 0)
         self.hidden = False
         self.notice = ''
@@ -121,6 +121,9 @@ class Browser:
                      and self.query.casefold() in e[1].casefold()]
         if self.grid:
             self.rows.sort(key=lambda e:e[1].casefold())
+            # A resize should only lay out visible cells, even in large folders.
+            self.grid_names = [safe(name) + ('' if file else '/') for file, name in self.rows]
+            self.longest = max((sum(map(width, name)) for name in self.grid_names), default=0)
         self.index = next((i for i,e in enumerate(self.rows) if e[1] == focus), 0)
         self.top = 0
 
@@ -175,10 +178,11 @@ class Browser:
     def render(self, cols, lines):
         theme, paper, ink, muted, accent, highlight, selected, rule = THEMES[self.style]
         w = max(1, cols-1)
-        self.page = max(1, lines-6)
+        compact = lines < 8 or w < 26
+        self.page = max(1, lines - (2 if compact else 6))
         if not self.grid:
             self.top = max(self.index-self.page+1, min(self.index,self.top))
-        if w < 26 or lines < 8:
+        if w < 15 or lines < 4:
             return '\033[H\033[2J' + fit('Enlarge window', w)
         output = []
         def line(content, bg=paper):
@@ -190,20 +194,25 @@ class Browser:
         if self.folder == home or home in self.folder.parents:
             path = '~' + path[len(str(home)):]
         count = '%d/%d' % (self.index+1 if self.rows else 0, len(self.rows))
-        if w >= 60 and not self.hidden:
+        if w >= 60 and not self.hidden and not compact:
             hidden = sum(name.startswith('.') for _,name in self.entries)
             if hidden:
                 count += '  ·  %d hidden' % hidden
         prefix, separator, divider, fields = EDITIONS.get(theme, (
             '', ' › ', '─', [(8, 'Size'), (15, 'Modified'), (11, 'Mode')]))
         crumb = prefix + (path.replace('/', separator) if path.startswith('~') else path)
-        line(label('  '+fit(crumb, w-len(count)-5, True), accent, True) + label('  '+count, muted))
-        line(label('  '+fit('⌕  '+self.query if self.query else 'Type to filter', w-4, True),
-                   ink if self.query else muted))
+        if compact:
+            title = '/ '+self.query if self.query else path
+            line(label(fit(title,w,True),accent,True))
+        else:
+            line(label('  '+fit(crumb, w-len(count)-5, True), accent, True) + label('  '+count, muted))
+            line(label('  '+fit('⌕  '+self.query if self.query else 'Type to filter', w-4, True),
+                       ink if self.query else muted))
         if self.grid:
-            self.page += 1
-            names = [safe(name) + ('' if file else '/') for file,name in self.rows]
-            longest = max((sum(map(width,name)) for name in names), default=0)
+            if not compact:
+                self.page += 1
+            names = self.grid_names
+            longest = self.longest
             available = w-2
             columns = max(1, available // min(34, max(14, longest+3)))
             self.stride = max(1, (len(names)+columns-1)//columns)
@@ -224,14 +233,15 @@ class Browser:
                         content += color(paper,True)+' '
                 line(content)
         else:
-            fields = fields.copy()
+            fields = [] if compact else fields.copy()
             while fields and w-sum(n+2 for n,_ in fields)<28:
                 fields.pop()
             names = w-6-sum(n+2 for n,_ in fields)
-            line(label('     '+fit('Name', names)+''.join('  '+title.rjust(n) for n,title in fields), muted))
+            if not compact:
+                line(label('     '+fit('Name', names)+''.join('  '+title.rjust(n) for n,title in fields), muted))
             for i in range(self.top, self.top+self.page):
                 if i >= len(self.rows):
-                    line(label('     '+('No matches' if self.query else 'Empty folder') if i==0 else '', muted))
+                    line(label(fit('  '+('No matches' if self.query else 'Empty folder'), w) if i==0 else '', muted))
                     continue
                 file, name = self.rows[i]
                 active = i==self.index
@@ -258,34 +268,80 @@ class Browser:
                     value = safe(data.get(title,'–'))
                     row += label('  '+fit(value.rjust(n),n), selected if active else muted)
                 line(row,highlight if active else paper)
+        if compact:
+            line(label(fit(self.notice or theme+' '+count,w),muted))
+            return ''.join(output)+RESET
         line(label(divider*w, rule))
         tips = '↑↓ Move   ← Parent   Enter Open   Space Look   Esc '+('Clear' if self.query else 'Exit')
         if self.grid:
             tips = 'Arrows Move   ⌫ Parent   Enter Open   Space Look   Esc '+('Clear' if self.query else 'Exit')
-        if w < 64:
+        if w < 36:
+            tips = '↵ Open  Esc '+('Clear' if self.query else 'Exit')
+        elif w < 64:
             tips = ('⌫' if self.grid else '←')+' Up  ↵ Open  Space Look  Esc'
         if self.grid and self.rows and not self.notice:
             current = self.rows[self.index][1]
             if sum(map(width,safe(current))) > cell-3:
                 tips = current
         line(label('  '+fit(self.notice or tips,w-3), accent if self.notice else ink))
-        line(label('  Folio  ',accent,True)+label(fit(('^G List' if self.grid else '^G Grid')+'   Tab '+theme+'   ^H Hidden   ^R Refresh',w-10),muted))
+        if w < 52:
+            line(label(fit('  Tab '+theme+('  ^G List' if self.grid else '  ^G Grid'),w),accent,True))
+        else:
+            line(label('  Folio  ',accent,True)+label(fit(('^G List' if self.grid else '^G Grid')+'   Tab '+theme+'   ^H Hidden   ^R Refresh',w-10),muted))
         return ''.join(output)+RESET
 
 
 def launch(path, preview, browser):
     args = ['/usr/bin/qlmanage','-p'] if preview else ['/usr/bin/open']
-    termios.tcsetattr(0,termios.TCSADRAIN,original)
+    # Keep the PTY in raw mode and responsive while macOS owns the preview.
     try:
-        status = subprocess.run(args+[str(path)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        if status.returncode:
-            browser.notice = 'Quick Look unavailable' if preview else 'Could not open file'
+        child = subprocess.Popen(args + [str(path)], stdin=subprocess.DEVNULL,
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 start_new_session=True)
+        browser.children.append((child, preview))
     except OSError as err:
         browser.notice = err.strerror
-    except KeyboardInterrupt:
-        pass
-    finally:
-        tty.setraw(0)
+
+
+def reap(browser):
+    changed = False
+    for child, preview in browser.children[:]:
+        code = child.poll()
+        if code is not None:
+            browser.children.remove((child, preview))
+            if code:
+                browser.notice = 'Quick Look unavailable' if preview else 'Could not open file'
+                changed = True
+    return changed
+
+
+def pane_size(previous=(80, 24)):
+    # Shell variables COLUMNS and LINES may still describe the pre-split pane.
+    for fd in (1, 0):
+        try:
+            cols, lines = os.get_terminal_size(fd)
+        except OSError:
+            continue
+        if cols and lines:
+            return cols, lines
+    return previous
+
+
+def run(browser):
+    dims = pane_size()
+    print(browser.render(*dims), end='', flush=True)
+    for key in keys():
+        current = pane_size(dims)
+        resized = current != dims
+        if resized and key is not None:
+            # Resolve grid stride and page size before applying a pending arrow.
+            browser.render(*current)
+        if key is not None and not browser.handle(key):
+            break
+        if reap(browser) or key is not None or resized:
+            clear = '\033[H\033[2J' if resized else ''
+            print(clear + browser.render(*current), end='', flush=True)
+            dims = current
 
 
 KEYS = {'Z':'backtab','A':'up','B':'down','C':'right','D':'left','H':'home','F':'end','5~':'pgup','6~':'pgdn'}
@@ -295,11 +351,12 @@ def keys():
     paste = False
     while True:
         if not buf or re.fullmatch(r'\x1b(?:(?:\[|O)[0-9;]*)?',buf):
-            if select.select([0],[],[],0.05 if buf else 0.3)[0]:
+            if select.select([0],[],[],0.12 if buf else 0.05)[0]:
                 chunk = os.read(0,4096)
                 if not chunk:
                     return
                 buf += decoder.decode(chunk)
+                continue
             elif not buf:
                 yield None
                 continue
@@ -312,8 +369,16 @@ def keys():
                 buf = buf[m.end():]
                 if seq in ('200~','201~'):
                     paste = seq=='200~'
-                elif not paste and seq in KEYS:
-                    yield KEYS[seq]
+                elif not paste:
+                    # CSI cursor sequences may include modifier parameters.
+                    code = seq[-1] if seq[-1] in 'ABCDHF' else seq
+                    if code in KEYS:
+                        yield KEYS[code]
+                continue
+            if buf.startswith(('\033[','\033O')):
+                # Skip terminal reports, not a standalone Escape key.
+                unknown = re.match(r'\x1b(?:\[|O)[0-?]*[ -/]*[@-~]',buf)
+                buf = buf[unknown.end():] if unknown else ''
                 continue
             buf = buf[1:]
             if not paste:
@@ -344,15 +409,7 @@ if __name__ == '__main__':
     try:
         tty.setraw(0)
         print('\033[?1049h\033[?25l\033[?2004h',end='')
-        dims = shutil.get_terminal_size()
-        print(browser.render(*dims),end='',flush=True)
-        for key in keys():
-            if key is not None and not browser.handle(key):
-                break
-            current = shutil.get_terminal_size()
-            if key is not None or current != dims:
-                print(browser.render(*current),end='',flush=True)
-                dims = current
+        run(browser)
     finally:
         termios.tcsetattr(0,termios.TCSADRAIN,original)
         print(RESET+'\033[?2004l\033[?25h\033[?1049l',end='',flush=True)
