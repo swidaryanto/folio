@@ -15,21 +15,23 @@
 
 ## Themes
 
-Select a theme name to preview it in Figma. In Folio, press **Tab** to cycle forward or **Shift + Tab** to go back.
+![Three Folio windows cycle through the light, dark, and premium themes](docs/themes.svg)
+
+Press **Tab** to cycle through themes or **Shift + Tab** to go back.
 
 | Light | Dark | Premium layouts |
 | --- | --- | --- |
-| [Lilac](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-10) | [Ink](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-321) | [Atelier](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-6) · Numbered index |
-| [Coast](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-44) | [Lagoon](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-355) | [Signal](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-43) · Permissions first |
-| [Cobalt](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-78) | [Midnight](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-389) | [Nocturne](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-80) · File type and size |
-| [Petal](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-113) | [Ember](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-424) | [Blueprint](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-117) · Three-digit index |
-| [Citrus](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-147) | [Moss](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-458) | [Sakura](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=10-154) · Compact size column |
-| [Fern](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-181) | [Mulberry](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-492) |  |
-| [Clay](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-216) | [Amber](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-527) |  |
-| [Graphite](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-250) | [Glacier](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-561) |  |
-| [Orchid](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-284) | [Carbon](https://www.figma.com/design/M8HRJQkRoMlpa41nMv2OAA/Folio-Terminal-Theme?node-id=5-595) |  |
+| Lilac | Ink | Atelier · Numbered index |
+| Coast | Lagoon | Signal · Permissions first |
+| Cobalt | Midnight | Nocturne · File type and size |
+| Petal | Ember | Blueprint · Three-digit index |
+| Citrus | Moss | Sakura · Compact size column |
+| Fern | Mulberry |  |
+| Clay | Amber |  |
+| Graphite | Glacier |  |
+| Orchid | Carbon |  |
 
-All 23 themes are included. Launch any theme by name after installing the shortcut.
+All 23 themes are included. Launch one by name with the `f` shortcut.
 
 ```sh
 f --theme midnight

@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="220" viewBox="0 0 1080 220" role="img" aria-labelledby="title desc">
+<title id="title">Folio themes</title>
+<desc id="desc">Three terminal panes cycle through nine light themes, nine dark themes and five premium layouts.</desc>
+<style>
+text { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 18px }
+.name { font-size: 22px; font-weight: 700 }
+.category { font-size: 14px; letter-spacing: 1px }
+.active { font-weight: 700 }
+
+@keyframes Coast { 0%, 10.3111% { opacity:0 } 11.1111%, 22.2222% { opacity:1 } 22.2232%, 100% { opacity:0 } }
+.Coast { animation: Coast 31.5s ease-in-out infinite }
+@keyframes Cobalt { 0%, 21.4222% { opacity:0 } 22.2222%, 33.3333% { opacity:1 } 33.3343%, 100% { opacity:0 } }
+.Cobalt { animation: Cobalt 31.5s ease-in-out infinite }
+@keyframes Petal { 0%, 32.5333% { opacity:0 } 33.3333%, 44.4444% { opacity:1 } 44.4454%, 100% { opacity:0 } }
+.Petal { animation: Petal 31.5s ease-in-out infinite }
+@keyframes Citrus { 0%, 43.6444% { opacity:0 } 44.4444%, 55.5556% { opacity:1 } 55.5566%, 100% { opacity:0 } }
+.Citrus { animation: Citrus 31.5s ease-in-out infinite }
+@keyframes Fern { 0%, 54.7556% { opacity:0 } 55.5556%, 66.6667% { opacity:1 } 66.6677%, 100% { opacity:0 } }
+.Fern { animation: Fern 31.5s ease-in-out infinite }
+@keyframes Clay { 0%, 65.8667% { opacity:0 } 66.6667%, 77.7778% { opacity:1 } 77.7788%, 100% { opacity:0 } }
+.Clay { animation: Clay 31.5s ease-in-out infinite }
+@keyframes Graphite { 0%, 76.9778% { opacity:0 } 77.7778%, 88.8889% { opacity:1 } 88.8899%, 100% { opacity:0 } }
+.Graphite { animation: Graphite 31.5s ease-in-out infinite }
+@keyframes Orchid { 0%, 88.0889% { opacity:0 } 88.8889%, 99.2000% { opacity:1 } 100% { opacity:0 } }
+.Orchid { animation: Orchid 31.5s ease-in-out infinite }
+@keyframes Lagoon { 0%, 10.3111% { opacity:0 } 11.1111%, 22.2222% { opacity:1 } 22.2232%, 100% { opacity:0 } }
+.Lagoon { animation: Lagoon 31.5s ease-in-out infinite }
+@keyframes Midnight { 0%, 21.4222% { opacity:0 } 22.2222%, 33.3333% { opacity:1 } 33.3343%, 100% { opacity:0 } }
+.Midnight { animation: Midnight 31.5s ease-in-out infinite }
+@keyframes Ember { 0%, 32.5333% { opacity:0 } 33.3333%, 44.4444% { opacity:1 } 44.4454%, 100% { opacity:0 } }
+.Ember { animation: Ember 31.5s ease-in-out infinite }
+@keyframes Moss { 0%, 43.6444% { opacity:0 } 44.4444%, 55.5556% { opacity:1 } 55.5566%, 100% { opacity:0 } }
+.Moss { animation: Moss 31.5s ease-in-out infinite }
+@keyframes Mulberry { 0%, 54.7556% { opacity:0 } 55.5556%, 66.6667% { opacity:1 } 66.6677%, 100% { opacity:0 } }
+.Mulberry { animation: Mulberry 31.5s ease-in-out infinite }
+@keyframes Amber { 0%, 65.8667% { opacity:0 } 66.6667%, 77.7778% { opacity:1 } 77.7788%, 100% { opacity:0 } }
+.Amber { animation: Amber 31.5s ease-in-out infinite }
+@keyframes Glacier { 0%, 76.9778% { opacity:0 } 77.7778%, 88.8889% { opacity:1 } 88.8899%, 100% { opacity:0 } }
+.Glacier { animation: Glacier 31.5s ease-in-out infinite }
+@keyframes Carbon { 0%, 88.0889% { opacity:0 } 88.8889%, 99.2000% { opacity:1 } 100% { opacity:0 } }
+.Carbon { animation: Carbon 31.5s ease-in-out infinite }
+@keyframes Signal { 0%, 18.5600% { opacity:0 } 20.0000%, 40.0000% { opacity:1 } 40.0010%, 100% { opacity:0 } }
+.Signal { animation: Signal 17.5s ease-in-out infinite }
+@keyframes Nocturne { 0%, 38.5600% { opacity:0 } 40.0000%, 60.0000% { opacity:1 } 60.0010%, 100% { opacity:0 } }
+.Nocturne { animation: Nocturne 17.5s ease-in-out infinite }
+@keyframes Blueprint { 0%, 58.5600% { opacity:0 } 60.0000%, 80.0000% { opacity:1 } 80.0010%, 100% { opacity:0 } }
+.Blueprint { animation: Blueprint 17.5s ease-in-out infinite }
+@keyframes Sakura { 0%, 78.5600% { opacity:0 } 80.0000%, 98.5600% { opacity:1 } 100% { opacity:0 } }
+.Sakura { animation: Sakura 17.5s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { g { animation: none !important } }
+</style>
+<g transform="translate(0 1)">
+<g class="Lilac" opacity="1">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FDFBFF" stroke="#E6DFED" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#302B39">Lilac</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#70677B">LIGHT</text>
+<path d="M20 56H330" stroke="#E6DFED"/>
+<text x="21" y="85" fill="#70677B">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#70677B">2/3</text>
+<text x="21" y="120" fill="#72509B">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#EBE1FA"/>
+<text x="21" y="156" class="active" fill="#422662">▰ Photography/</text>
+<text x="21" y="193" fill="#302B39">▫ README.md</text>
+</g>
+<g class="Coast" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#F8FCFB" stroke="#D7E8E6" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#203636">Coast</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#536F70">LIGHT</text>
+<path d="M20 56H330" stroke="#D7E8E6"/>
+<text x="21" y="85" fill="#536F70">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#536F70">2/3</text>
+<text x="21" y="120" fill="#066E69">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#D4F1EA"/>
+<text x="21" y="156" class="active" fill="#064C49">▰ Photography/</text>
+<text x="21" y="193" fill="#203636">▫ README.md</text>
+</g>
+<g class="Cobalt" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#F6F9FF" stroke="#D3DFF1" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#192F50">Cobalt</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#536681">LIGHT</text>
+<path d="M20 56H330" stroke="#D3DFF1"/>
+<text x="21" y="85" fill="#536681">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#536681">2/3</text>
+<text x="21" y="120" fill="#2458B0">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#DAE8FF"/>
+<text x="21" y="156" class="active" fill="#143578">▰ Photography/</text>
+<text x="21" y="193" fill="#192F50">▫ README.md</text>
+</g>
+<g class="Petal" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FFF8FA" stroke="#EFD9E2" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#402531">Petal</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#815668">LIGHT</text>
+<path d="M20 56H330" stroke="#EFD9E2"/>
+<text x="21" y="85" fill="#815668">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#815668">2/3</text>
+<text x="21" y="120" fill="#A13262">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#FADCE8"/>
+<text x="21" y="156" class="active" fill="#6E153E">▰ Photography/</text>
+<text x="21" y="193" fill="#402531">▫ README.md</text>
+</g>
+<g class="Citrus" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FFFBEF" stroke="#EEE1BB" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#3A321C">Citrus</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#746138">LIGHT</text>
+<path d="M20 56H330" stroke="#EEE1BB"/>
+<text x="21" y="85" fill="#746138">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#746138">2/3</text>
+<text x="21" y="120" fill="#905000">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#FFE2A2"/>
+<text x="21" y="156" class="active" fill="#553100">▰ Photography/</text>
+<text x="21" y="193" fill="#3A321C">▫ README.md</text>
+</g>
+<g class="Fern" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#F6FAF2" stroke="#DCE6D1" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#253525">Fern</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#556A50">LIGHT</text>
+<path d="M20 56H330" stroke="#DCE6D1"/>
+<text x="21" y="85" fill="#556A50">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#556A50">2/3</text>
+<text x="21" y="120" fill="#366727">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#DDEEC9"/>
+<text x="21" y="156" class="active" fill="#254616">▰ Photography/</text>
+<text x="21" y="193" fill="#253525">▫ README.md</text>
+</g>
+<g class="Clay" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FFF7F2" stroke="#EEDCD3" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#412C25">Clay</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#805D4E">LIGHT</text>
+<path d="M20 56H330" stroke="#EEDCD3"/>
+<text x="21" y="85" fill="#805D4E">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#805D4E">2/3</text>
+<text x="21" y="120" fill="#A33F20">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#FFDBCB"/>
+<text x="21" y="156" class="active" fill="#742407">▰ Photography/</text>
+<text x="21" y="193" fill="#412C25">▫ README.md</text>
+</g>
+<g class="Graphite" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FAFAFA" stroke="#DFE1E3" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#242527">Graphite</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#65666B">LIGHT</text>
+<path d="M20 56H330" stroke="#DFE1E3"/>
+<text x="21" y="85" fill="#65666B">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#65666B">2/3</text>
+<text x="21" y="120" fill="#36404B">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#E0E3E7"/>
+<text x="21" y="156" class="active" fill="#181D24">▰ Photography/</text>
+<text x="21" y="193" fill="#242527">▫ README.md</text>
+</g>
+<g class="Orchid" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FCF6FF" stroke="#EBDCF3" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#36213F">Orchid</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#735881">LIGHT</text>
+<path d="M20 56H330" stroke="#EBDCF3"/>
+<text x="21" y="85" fill="#735881">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#735881">2/3</text>
+<text x="21" y="120" fill="#8330AA">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#EFD6FF"/>
+<text x="21" y="156" class="active" fill="#51196B">▰ Photography/</text>
+<text x="21" y="193" fill="#36213F">▫ README.md</text>
+</g>
+</g>
+<g transform="translate(364 1)">
+<g class="Ink" opacity="1">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#181923" stroke="#34364A" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#E3E5F4">Ink</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#A3A7C1">DARK</text>
+<path d="M20 56H330" stroke="#34364A"/>
+<text x="21" y="85" fill="#A3A7C1">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#A3A7C1">2/3</text>
+<text x="21" y="120" fill="#C1B4FF">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#393653"/>
+<text x="21" y="156" class="active" fill="#F4F1FF">▰ Photography/</text>
+<text x="21" y="193" fill="#E3E5F4">▫ README.md</text>
+</g>
+<g class="Lagoon" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#092629" stroke="#24474A" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#D3F4F2">Lagoon</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#8ABBB6">DARK</text>
+<path d="M20 56H330" stroke="#24474A"/>
+<text x="21" y="85" fill="#8ABBB6">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#8ABBB6">2/3</text>
+<text x="21" y="120" fill="#4CE5CF">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#104C4B"/>
+<text x="21" y="156" class="active" fill="#B7FFF6">▰ Photography/</text>
+<text x="21" y="193" fill="#D3F4F2">▫ README.md</text>
+</g>
+<g class="Midnight" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#101A32" stroke="#2A3855" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#DEEBFF">Midnight</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#98ADD2">DARK</text>
+<path d="M20 56H330" stroke="#2A3855"/>
+<text x="21" y="85" fill="#98ADD2">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#98ADD2">2/3</text>
+<text x="21" y="120" fill="#77B7FF">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#203E72"/>
+<text x="21" y="156" class="active" fill="#DDEFFF">▰ Photography/</text>
+<text x="21" y="193" fill="#DEEBFF">▫ README.md</text>
+</g>
+<g class="Ember" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#251917" stroke="#49332C" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#FFE8DA">Ember</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#C7A697">DARK</text>
+<path d="M20 56H330" stroke="#49332C"/>
+<text x="21" y="85" fill="#C7A697">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#C7A697">2/3</text>
+<text x="21" y="120" fill="#FF915C">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#5A2C22"/>
+<text x="21" y="156" class="active" fill="#FFD4B9">▰ Photography/</text>
+<text x="21" y="193" fill="#FFE8DA">▫ README.md</text>
+</g>
+<g class="Moss" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#16221A" stroke="#334637" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#E2F2DE">Moss</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#9DB49B">DARK</text>
+<path d="M20 56H330" stroke="#334637"/>
+<text x="21" y="85" fill="#9DB49B">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#9DB49B">2/3</text>
+<text x="21" y="120" fill="#A7DE7D">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#304C2B"/>
+<text x="21" y="156" class="active" fill="#E0FFC6">▰ Photography/</text>
+<text x="21" y="193" fill="#E2F2DE">▫ README.md</text>
+</g>
+<g class="Mulberry" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#271527" stroke="#482C46" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#FAE2F1">Mulberry</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#C9A2C1">DARK</text>
+<path d="M20 56H330" stroke="#482C46"/>
+<text x="21" y="85" fill="#C9A2C1">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#C9A2C1">2/3</text>
+<text x="21" y="120" fill="#FF91D0">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#602650"/>
+<text x="21" y="156" class="active" fill="#FFDFF2">▰ Photography/</text>
+<text x="21" y="193" fill="#FAE2F1">▫ README.md</text>
+</g>
+<g class="Amber" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#201C13" stroke="#433B27" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#FCF0CF">Amber</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#BDB095">DARK</text>
+<path d="M20 56H330" stroke="#433B27"/>
+<text x="21" y="85" fill="#BDB095">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#BDB095">2/3</text>
+<text x="21" y="120" fill="#FFCC5F">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#554019"/>
+<text x="21" y="156" class="active" fill="#FFE8A3">▰ Photography/</text>
+<text x="21" y="193" fill="#FCF0CF">▫ README.md</text>
+</g>
+<g class="Glacier" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#10242F" stroke="#294652" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#E1F5FF">Glacier</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#96B7C6">DARK</text>
+<path d="M20 56H330" stroke="#294652"/>
+<text x="21" y="85" fill="#96B7C6">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#96B7C6">2/3</text>
+<text x="21" y="120" fill="#72DBFD">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#194759"/>
+<text x="21" y="156" class="active" fill="#C2F5FF">▰ Photography/</text>
+<text x="21" y="193" fill="#E1F5FF">▫ README.md</text>
+</g>
+<g class="Carbon" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#101112" stroke="#313238" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#EDEEF1">Carbon</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#A4A6AC">DARK</text>
+<path d="M20 56H330" stroke="#313238"/>
+<text x="21" y="85" fill="#A4A6AC">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#A4A6AC">2/3</text>
+<text x="21" y="120" fill="#F5F6F7">▰ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#373A42"/>
+<text x="21" y="156" class="active" fill="#FFFFFF">▰ Photography/</text>
+<text x="21" y="193" fill="#EDEEF1">▫ README.md</text>
+</g>
+</g>
+<g transform="translate(728 1)">
+<g class="Atelier" opacity="1">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FAF6EB" stroke="#CFC4A9" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#29271F">Atelier</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#71644E">PREMIUM</text>
+<path d="M20 56H330" stroke="#CFC4A9"/>
+<text x="21" y="85" fill="#71644E">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#71644E">2/3</text>
+<text x="21" y="120" fill="#203FA6">01 Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#213FA0"/>
+<text x="21" y="156" class="active" fill="#FFFDF5">02 Photography/</text>
+<text x="21" y="193" fill="#29271F">03 README.md</text>
+</g>
+<g class="Signal" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#101410" stroke="#43533A" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#E0EADD">Signal</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#99AD96">PREMIUM</text>
+<path d="M20 56H330" stroke="#43533A"/>
+<text x="21" y="85" fill="#99AD96">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#99AD96">2/3</text>
+<text x="21" y="120" fill="#CBFF36">[+] Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#C6F937"/>
+<text x="21" y="156" class="active" fill="#101608">[+] Photography/</text>
+<text x="21" y="193" fill="#E0EADD">[·] README.md</text>
+</g>
+<g class="Nocturne" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#21131F" stroke="#88566B" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#F9EBDB">Nocturne</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#CAACBE">PREMIUM</text>
+<path d="M20 56H330" stroke="#88566B"/>
+<text x="21" y="85" fill="#CAACBE">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#CAACBE">2/3</text>
+<text x="21" y="120" fill="#F4CF85">◇ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#65304D"/>
+<text x="21" y="156" class="active" fill="#FFE4AE">◇ Photography/</text>
+<text x="21" y="193" fill="#F9EBDB">· README.md</text>
+</g>
+<g class="Blueprint" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#092C61" stroke="#4879AB" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#ECF7FF">Blueprint</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#A5C8ED">PREMIUM</text>
+<path d="M20 56H330" stroke="#4879AB"/>
+<text x="21" y="85" fill="#A5C8ED">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#A5C8ED">2/3</text>
+<text x="21" y="120" fill="#7AF4FA">001 Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#B4EAFF"/>
+<text x="21" y="156" class="active" fill="#082A51">002 Photography/</text>
+<text x="21" y="193" fill="#ECF7FF">003 README.md</text>
+</g>
+<g class="Sakura" opacity="0">
+<rect x="1" y="1" width="348" height="216" rx="16" fill="#FFF4F1" stroke="#EAB2BB" stroke-width="2"/>
+<text x="21" y="39" class="name" fill="#462636">Sakura</text>
+<text x="328" y="38" text-anchor="end" class="category" fill="#825165">PREMIUM</text>
+<path d="M20 56H330" stroke="#EAB2BB"/>
+<text x="21" y="85" fill="#825165">~ › Studio</text>
+<text x="329" y="85" text-anchor="end" fill="#825165">2/3</text>
+<text x="21" y="120" fill="#A32354">✿ Design/</text>
+<rect x="10" y="133" width="330" height="35" rx="5" fill="#FFD1DB"/>
+<text x="21" y="156" class="active" fill="#721638">✿ Photography/</text>
+<text x="21" y="193" fill="#462636">· README.md</text>
+</g>
+</g>
+</svg>
