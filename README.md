@@ -2,6 +2,10 @@
 
 Folio is a keyboard-driven macOS file browser. Browse a detailed list or compact columns, filter by name, and press Space to preview a file with Quick Look.
 
+![Folio opens a photography folder, switches from list to grid, changes themes and filters for Coast.jpg](docs/folio.gif)
+
+[Try Folio in your browser](https://lab.widaryanto.com/folio/) · [Explore all 23 themes](#themes)
+
 ## Run in a terminal
 
 Use Python 3.10 or later. Folio uses the standard library.
