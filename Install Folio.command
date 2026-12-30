@@ -4,8 +4,8 @@ cd "${0:A:h}"
 dest="$HOME/.local/bin/f"
 mkdir -p "$HOME/.local/bin"
 python3 -B folio.py --help >/dev/null
-if [[ -f "$dest" && ! -L "$dest" && $(shasum -a 256 "$dest" | cut -d ' ' -f 1) == 71b57684b9dc0d7ab5d2faf9efd3e9132ec518bc3ab1e509fe617dcfafd83726 ]]; then
-  backup=$(mktemp "$dest.before-themes.XXXXXXXX")
+if [[ -f "$dest" && ! -L "$dest" && $(shasum -a 256 "$dest" | cut -d ' ' -f 1) == (71b57684b9dc0d7ab5d2faf9efd3e9132ec518bc3ab1e509fe617dcfafd83726|ed2cb7adbd1747674a6b025938331563fd98c0066f6529e3b1a0e71771860822) ]]; then
+  backup=$(mktemp "$dest.before-resize.XXXXXXXX")
   cp -p "$dest" "$backup"
   install -m 755 folio.py "$dest"
   echo "Updated Folio. Previous version saved to $backup"

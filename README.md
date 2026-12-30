@@ -11,7 +11,7 @@ python3 folio.py ~/Documents
 python3 folio.py -g ~/Downloads
 ```
 
-To install the shortcut, double-click **Install Folio.command** on macOS. The installer copies the script to `~/.local/bin/f` and opens Documents. It backs up and replaces the original Folio release and leaves unrelated commands untouched. If that directory is on your PATH, run `f` from Zsh or Fish. Otherwise use `~/.local/bin/f`.
+To install the shortcut, double-click **Install Folio.command** on macOS. The installer copies the script to `~/.local/bin/f` and opens Documents. It backs up and replaces the original and 23-theme Folio releases and leaves unrelated commands untouched. If that directory is on your PATH, run `f` from Zsh or Fish. Otherwise use `~/.local/bin/f`.
 
 | Key | Action |
 | --- | --- |
@@ -59,6 +59,12 @@ Exiting returns you to the shell in the original working directory.
 ## Try it in a browser
 
 Download [Folio.html](Folio.html) and open it locally. The demo starts with sample files. Choose **Open folder** to browse files you select on your device. The page makes no network requests. The browser picker omits empty directories and filesystem permissions. Browser previews support images, text, audio and video.
+
+## Resizing in Rex
+
+Folio reads the current terminal size when you split, zoom or resize a pane. It drops metadata columns as space runs out. At 16–26 columns or 4–7 rows, it keeps the path or filter, selected item and status visible. Below 16 columns or 4 rows, enlarge the pane to continue browsing.
+
+Quick Look runs separately so Folio can repaint while a preview is open. [Read the resize audit](RESPONSIVENESS.md) for the test cases and remaining manual checks.
 
 ## Development
 
