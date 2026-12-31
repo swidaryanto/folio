@@ -1,6 +1,6 @@
 import os, re, tempfile, unittest, subprocess, pty, select, time, termios
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import folio
 
 
@@ -36,6 +36,47 @@ class Tests(unittest.TestCase):
         b.handle('esc')
         self.assertEqual(b.query,'')
         self.assertFalse(b.handle('esc'))
+
+    def test_launch_and_reap(self):
+        path = self.root/'a.txt'
+        child = Mock()
+        with patch('folio.subprocess.Popen', return_value=child) as popen:
+            folio.launch(path, False, self.b)
+            popen.assert_called_once_with(
+                ['/usr/bin/open', str(path)], stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                start_new_session=True)
+            folio.launch(path, True, self.b)
+            popen.assert_called_with(
+                ['/usr/bin/qlmanage', '-p', str(path)], stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                start_new_session=True)
+        self.assertEqual(self.b.children, [(child, False), (child, True)])
+
+        child.poll.return_value = None
+        self.assertFalse(folio.reap(self.b))
+        self.assertEqual(len(self.b.children), 2)
+
+        child.poll.return_value = 0
+        self.assertFalse(folio.reap(self.b))
+        self.assertEqual(self.b.children, [])
+        self.assertEqual(self.b.notice, '')
+
+        failed_open = Mock()
+        failed_open.poll.return_value = 1
+        failed_preview = Mock()
+        failed_preview.poll.return_value = 1
+        self.b.children = [(failed_open, False)]
+        self.assertTrue(folio.reap(self.b))
+        self.assertEqual(self.b.notice, 'Could not open file')
+        self.b.children = [(failed_preview, True)]
+        self.assertTrue(folio.reap(self.b))
+        self.assertEqual(self.b.notice, 'Quick Look unavailable')
+
+        with patch('folio.subprocess.Popen', side_effect=OSError(2, 'No such file or directory')):
+            folio.launch(path, True, self.b)
+        self.assertEqual(self.b.notice, 'No such file or directory')
+        self.assertEqual(self.b.children, [])
 
     def test_themes(self):
         html = Path(__file__).with_name('Folio.html').read_text()
