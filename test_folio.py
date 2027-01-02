@@ -78,6 +78,96 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.b.notice, 'No such file or directory')
         self.assertEqual(self.b.children, [])
 
+    def test_text_helpers(self):
+        self.assertEqual(folio.safe('a\033b\nc'), 'a?b?c')
+        self.assertEqual(folio.safe('星星.md'), '星星.md')
+        self.assertEqual([folio.width(c) for c in 'a星\u0301'], [1, 2, 0])
+
+        self.assertEqual(folio.fit('hello', 10), 'hello     ')
+        self.assertEqual(folio.fit('hello', 5), 'hello')
+        self.assertEqual(folio.fit('hello', 4), 'hel…')
+        self.assertEqual(folio.fit('hello', 4, True), '…llo')
+        self.assertEqual(folio.fit('hello', 1), '…')
+        self.assertEqual(folio.fit('hello', 0), '')
+        self.assertEqual(folio.fit('星星.md', 5), '星星…')
+        self.assertEqual(folio.fit('weird\033[31m', 10), 'weird?[31m')
+        for text, n, tail in [('hello', 4, False), ('hello', 4, True),
+                              ('星星.md', 4, False), ('星星.md', 3, True)]:
+            fitted = folio.fit(text, n, tail)
+            self.assertEqual(sum(map(folio.width, fitted)), n, (text, n, tail, fitted))
+
+        self.assertEqual(folio.size(0), '0B')
+        self.assertEqual(folio.size(1023), '1023B')
+        self.assertEqual(folio.size(1024), '1.0K')
+        self.assertEqual(folio.size(1536), '1.5K')
+        self.assertEqual(folio.size(1024 ** 2), '1.0M')
+        self.assertEqual(folio.size(1024 ** 3), '1.0G')
+
+    def test_refresh_filter_and_load_errors(self):
+        b = self.b
+        for key in 'TXT':
+            b.handle(key)
+        self.assertEqual([name for _, name in b.rows], ['a.txt', 'b.txt'])
+        b.handle('\x7f')
+        self.assertEqual(b.query, 'TX')
+        self.assertEqual([name for _, name in b.rows], ['a.txt', 'b.txt'])
+        b.handle('down')
+        selected = b.rows[b.index][1]
+        (self.root/'c.txt').touch()
+        b.handle('\x12')
+        self.assertEqual(b.query, 'TX')
+        self.assertEqual(b.rows[b.index][1], selected)
+        self.assertIn('c.txt', [name for _, name in b.entries])
+
+        b.handle('esc')
+        (self.root/'demo'/'keep.txt').touch()
+        b.handle('home')
+        b.handle('right')
+        self.assertEqual(b.folder, self.root/'demo')
+        self.assertEqual([name for _, name in b.rows], ['keep.txt'])
+        os.chmod(self.root/'demo', 0)
+        self.addCleanup(os.chmod, self.root/'demo', 0o755)
+        b.handle('\x12')
+        self.assertEqual(b.folder, self.root/'demo')
+        self.assertEqual(b.notice, 'Permission denied')
+        self.assertEqual([name for _, name in b.rows], ['keep.txt'])
+
+        with self.assertRaises(OSError):
+            folio.Browser(self.root/'missing')
+
+        with patch.dict(os.environ, {'FOLIO_THEME': 'Midnight'}):
+            self.assertEqual(folio.THEMES[folio.Browser(self.root).style][0], 'Midnight')
+        with patch.dict(os.environ, {'FOLIO_THEME': 'nope'}):
+            self.assertEqual(folio.Browser(self.root).style, 0)
+        self.assertTrue(folio.Browser(self.root, True).grid)
+
+        with patch('folio.os.get_terminal_size', side_effect=[OSError(), OSError()]):
+            self.assertEqual(folio.pane_size((12, 8)), (12, 8))
+        with patch('folio.os.get_terminal_size', side_effect=[OSError(), os.terminal_size((90, 30))]):
+            self.assertEqual(folio.pane_size(), (90, 30))
+        with patch('folio.os.get_terminal_size', return_value=os.terminal_size((0, 24))):
+            self.assertEqual(folio.pane_size((70, 20)), (70, 20))
+
+    def test_keys(self):
+        chunks = [b'\x1b[A', b'\x1b[', b'B', b'\x1b[1;2B', b'\x1b[Z', b'\x1bOA',
+                  b'\x1b[200~pasted\x1b[201~x', '星'.encode(), b'\x7f', b'\x03']
+
+        def read(_fd, _n):
+            return chunks.pop(0) if chunks else b''
+
+        with patch('folio.select.select', return_value=([0], [], [])), \
+             patch('folio.os.read', side_effect=read):
+            self.assertEqual(list(folio.keys()),
+                             ['up', 'down', 'down', 'backtab', 'up', 'x', '星', '\x7f', '\x03'])
+
+        idle = iter([([], [], []), ([0], [], [])])
+        chunks[:] = [b'q']
+        with patch('folio.select.select', side_effect=lambda *a, **k: next(idle)), \
+             patch('folio.os.read', side_effect=read):
+            gen = folio.keys()
+            self.assertIsNone(next(gen))
+            self.assertEqual(next(gen), 'q')
+
     def test_themes(self):
         html = Path(__file__).with_name('Folio.html').read_text()
         self.assertEqual(len({t[0] for t in folio.THEMES}),23)
